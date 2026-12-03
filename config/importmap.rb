@@ -10,6 +10,7 @@ pin "@rails/actiontext", to: "actiontext.esm.js"
 pin "@rails/activestorage", to: "activestorage.esm.js"
 pin "@rails/actioncable", to: "actioncable.esm.js"
 pin "trix"
+pin "trix_toolbar_keyboard"
 
 # Third-party Stimulus components
 pin "tailwindcss-stimulus-components", to: "https://ga.jspm.io/npm:tailwindcss-stimulus-components@6.1.2/dist/tailwindcss-stimulus-components.module.js"
