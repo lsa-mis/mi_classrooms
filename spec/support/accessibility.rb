@@ -36,18 +36,20 @@ module AccessibilityHelpers
   end
 
   # Signs in through the non-production test login route, the same path
-  # staging audits use. The session it creates is an admin session, so
-  # admin-only UI (the notes editor) renders.
+  # staging audits use, as an admin so admin-only UI (the notes editor)
+  # renders. TEST_LOGIN_GROUPS is cleared for the request because the route
+  # grants admin only by default; a non-admin value from the shell or CI
+  # would otherwise change who the audit signs in as.
   def sign_in_with_test_login
     token = "system-spec-token"
-    previous = ENV.to_h.slice("ENABLE_TEST_LOGIN", "TEST_LOGIN_TOKEN")
-    ENV["ENABLE_TEST_LOGIN"] = "true"
-    ENV["TEST_LOGIN_TOKEN"] = token
+    overrides = {"ENABLE_TEST_LOGIN" => "true", "TEST_LOGIN_TOKEN" => token, "TEST_LOGIN_GROUPS" => nil}
+    previous = overrides.keys.to_h { |key| [key, ENV[key]] }
+    overrides.each { |key, value| ENV[key] = value }
 
     visit test_login_path(token: token)
     expect(page).to have_content("Signed in with test login")
   ensure
-    %w[ENABLE_TEST_LOGIN TEST_LOGIN_TOKEN].each { |key| ENV[key] = previous&.fetch(key, nil) }
+    previous&.each { |key, value| ENV[key] = value }
   end
 end
 
