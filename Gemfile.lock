@@ -86,6 +86,12 @@ GEM
     ast (2.4.3)
     auth-sanitizer (0.2.3)
       version_gem (~> 1.1, >= 1.1.14)
+    axe-core-api (4.14.0)
+      dumb_delegator
+    axe-core-capybara (4.14.0)
+      axe-core-api (= 4.14.0)
+    axe-core-rspec (4.14.0)
+      axe-core-api (= 4.14.0)
     base64 (0.3.0)
     bcrypt (3.1.22)
     benchmark (0.5.0)
@@ -136,6 +142,7 @@ GEM
       request_store (>= 1.0)
       ruby2_keywords
     drb (2.2.3)
+    dumb_delegator (1.1.0)
     erb (6.0.6)
     erubi (1.13.1)
     et-orbi (1.4.0)
@@ -545,6 +552,8 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  axe-core-capybara
+  axe-core-rspec
   benchmark
   bootsnap (>= 1.4.3)
   brakeman
