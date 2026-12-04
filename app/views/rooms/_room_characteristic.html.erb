@@ -5,7 +5,7 @@
   <div class="ml-1 min-w-0 <%= "flex-1" if local_assigns[:show_definition] %>">
     <p class="<%= local_assigns[:show_definition] ? "text-base" : "text-base truncate" %>"><%= characteristic.characteristic_label %></p>
     <% if local_assigns[:show_definition] && characteristic.chrstc_desc254.present? %>
-      <p class="text-sm text-gray-600 font-normal"><%= characteristic.chrstc_desc254 %></p>
+      <p class="text-sm text-gray-700 font-normal"><%= characteristic.chrstc_desc254 %></p>
     <% end %>
   </div>
   <% if !local_assigns[:show_definition] && user_signed_in? && characteristic.chrstc_desc254.present? %>
