@@ -88,6 +88,26 @@ RSpec.describe "Rich text toolbar from the keyboard", type: :system, js: true do
 
     expect(focused_button).to eq("bold")
     expect(page.evaluate_script("getComputedStyle(document.activeElement).outlineStyle")).not_to eq("none")
+    expect(outline_clipped_sides).to be_empty
+  end
+
+  # Trix's button row scrolls (overflow-x: auto), so it clips anything
+  # drawn past its edges. The sides of the focused button's outline that
+  # would fall outside the row, and so not be painted.
+  def outline_clipped_sides
+    page.evaluate_script(<<~JS)
+      (() => {
+        const button = document.activeElement
+        const style = getComputedStyle(button)
+        const reach = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth)
+        const b = button.getBoundingClientRect()
+        const row = button.closest(".trix-button-row").getBoundingClientRect()
+        return [
+          b.left - reach < row.left && "left", b.top - reach < row.top && "top",
+          b.right + reach > row.right && "right", b.bottom + reach > row.bottom && "bottom"
+        ].filter(Boolean)
+      })()
+    JS
   end
 
   def open_notes_editor
