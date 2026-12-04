@@ -1,21 +1,21 @@
 <footer class='w-full bg-white border-t border-gray-200'>
-  <div class="text-sm w-screen mb-2">
+  <div class="text-sm w-full mb-2">
     <div class="items-center flex justify-center">
-      <a href="https://lsa.umich.edu/technology-services/">
+      <a class="inline-block" href="https://lsa.umich.edu/technology-services/">
         <%= image_tag 'Technology_Services_logo.png', alt: "LSA Technical Service Logo", size: "323 x 75" %>
       </a>
     </div>
     <div class="text-blue-800 items-center flex justify-center">
-      <a class="hover:underline pr-1" href="https://umich.edu/about/privacy/">Privacy Notice</a>
+      <a class="inline-flex min-h-6 items-center hover:underline pr-1" href="https://umich.edu/about/privacy/">Privacy Notice</a>
       |
       734.615.0100
     </div>
-    <div class='flex justify-center tracking-tighter'>
-      Copyright <%= Time.now.year %> | <%= link_to 'The Regents of the University of Michigan', 'https://regents.umich.edu', class: 'pl-1 text-blue-800 hover:underline' %>
+    <div class='flex flex-wrap justify-center tracking-tighter'>
+      Copyright <%= Time.now.year %> | <%= link_to 'The Regents of the University of Michigan', 'https://regents.umich.edu', class: 'inline-flex min-h-6 items-center pl-1 text-blue-800 hover:underline' %>
     </div>
     <hr class="w-1/4 mx-auto my-2 border-gray-300" />
     <div class='flex justify-center tracking-tighter text-center'>
-      <a class="pl-1 text-blue-800 hover:underline" href="https://spg.umich.edu/policy/601.41">By agreeing to the use of University of Michigan Facilities, you agree to abide by University Standard Practice Guide Policy 601.41.</a>
+      <a class="inline-flex min-h-6 items-center pl-1 text-blue-800 hover:underline" href="https://spg.umich.edu/policy/601.41">By agreeing to the use of University of Michigan Facilities, you agree to abide by University Standard Practice Guide Policy 601.41.</a>
     </div>
   </div>
 </footer>
