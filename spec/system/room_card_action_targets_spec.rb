@@ -12,13 +12,14 @@ RSpec.describe "Room card action targets", type: :system, js: true do
 
   [[390, 844], [1280, 900]].each do |width, height|
     it "gives each card action a 24px target that overlaps no other at #{width}px" do
-      page.driver.browser.manage.window.resize_to(width, height)
       sign_in_with_test_login
 
-      visit rooms_path(direction: "asc")
-      expect(page).to have_link("Room Details")
+      boxes = at_window_size(width, height) do
+        visit rooms_path(direction: "asc")
+        expect(page).to have_link("Room Details")
+        card_action_boxes
+      end
 
-      boxes = card_action_boxes
       expect(boxes.map { |box| box["name"] }).to match_array(ACTIONS)
       expect(boxes.reject { |box| box["width"] >= 24 && box["height"] >= 24 }).to be_empty
       expect(overlapping_pairs(boxes)).to be_empty
@@ -26,6 +27,17 @@ RSpec.describe "Room card action targets", type: :system, js: true do
   end
 
   private
+
+  # Chrome won't size a window below 500px, so the viewport is emulated
+  # instead. The browser outlives the example, so the override is cleared
+  # for the system specs that follow.
+  def at_window_size(width, height)
+    page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride",
+      width: width, height: height, deviceScaleFactor: 1, mobile: false)
+    yield
+  ensure
+    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+  end
 
   ACTIONS = ["Room Schedule", "Support", "Room Details", "Edit room"].freeze
 
