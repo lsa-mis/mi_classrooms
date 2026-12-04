@@ -201,6 +201,18 @@ trix-editor.form-control {
   height: auto;
 }
 
+/* Toolbar buttons are reachable by keyboard (app/javascript/trix_toolbar_keyboard.js),
+   so they need a focus indicator. An outline rather than a box-shadow ring survives
+   forced-colors mode. It is drawn inside the button: Trix's button row scrolls
+   (overflow-x: auto), which clips anything past its edges, so an outset outline
+   would lose its top and left sides on the first button. */
+trix-toolbar .trix-button-row .trix-button:focus-visible {
+  outline: 3px solid var(--color-blue-800);
+  outline-offset: -3px;
+  position: relative;
+  z-index: 1;
+}
+
 .trix-button-group--file-tools {
   display: none !important;
 }

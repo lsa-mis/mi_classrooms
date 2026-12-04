@@ -3,6 +3,7 @@
 // Trix and ActionText
 import "trix"
 import "@rails/actiontext"
+import "trix_toolbar_keyboard"
 
 // Turbo
 import "@hotwired/turbo-rails"
