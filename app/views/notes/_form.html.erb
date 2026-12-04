@@ -10,8 +10,12 @@
       <% end %>
     </div>
   <% end %>
-  Body
-  <%= form.rich_text_area :body %>
+  <%# The new-note form and an in-place edit form can share a page, so the
+      editor and its label take ids unique to this note. aria-labelledby is
+      rendered by the server, so the name doesn't depend on Trix's script. %>
+  <% editor_id = dom_id(form.object, :body) %>
+  <%= form.label :body, "Note", for: editor_id, id: "#{editor_id}_label", class: "block" %>
+  <%= form.rich_text_area :body, id: editor_id, aria: { labelledby: "#{editor_id}_label" } %>
   <%= form.label :alert, "Check if alert", class: "text-xs" %>
   <%= form.check_box :alert %>
   <%= form.submit class: "m-2 px-2 rounded-md shadow-sm bg-gray-100 text-sm text-black text-center ring-1 ring-black/5 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 hover:bg-gray-400" %>
