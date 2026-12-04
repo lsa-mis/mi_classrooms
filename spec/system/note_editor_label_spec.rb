@@ -33,7 +33,12 @@ RSpec.describe "Note editor label", type: :system, js: true do
     find("trix-editor").click.send_keys("Whiteboard markers missing")
     click_button "Create Note"
 
-    expect(page).to have_content("Whiteboard markers missing")
+    # Test-mode Action Cable doesn't broadcast the saved note to the page,
+    # so the typed text only ever appears in the editor. Its going away is
+    # the sign the form was replaced with a fresh one.
+    expect(page).to have_no_css("trix-editor", text: "Whiteboard markers missing")
+    expect(page).to have_css("trix-editor")
+    expect(Note.last.body.to_plain_text).to eq("Whiteboard markers missing")
     expect(editor_names).to eq(["Note"])
   end
 
