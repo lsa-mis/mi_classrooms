@@ -19,7 +19,7 @@
             <div class="leading-tight text-md font-medium text-white">
               <%= current_user.email %>
             </div>
-            <%= button_to destroy_user_session_path, method: :delete, role: "menuitem", data: {turbo: "false"} do  %>
+            <%= button_to destroy_user_session_path, method: :delete, data: {turbo: "false"} do  %>
               <div class="w-60 py-3 shadow-sm font-medium rounded text-blue-900 bg-yellow-550 hover:bg-yellow-500 hover:underline">Sign Out</div>
             <% end %>
           <% else %>
