@@ -52,6 +52,29 @@ RSpec.describe "Rich text toolbar from the keyboard", type: :system, js: true do
     expect(page).to have_css("trix-editor em", text: "Projector")
   end
 
+  # Screen readers can activate a button with a bare click event and no
+  # key or mouse press before it (NVDA in browse mode, VoiceOver's
+  # VO+Space). A doubled activation would toggle bold back off.
+  it "formats the selection once from a screen reader's bare click" do
+    open_notes_editor
+    type_and_select("Projector")
+
+    page.execute_script("document.querySelector(\".trix-button[data-trix-attribute='bold']\").click()")
+
+    expect(page).to have_css("trix-editor strong", text: "Projector")
+    expect(page).to have_css(".trix-button[data-trix-attribute='bold'][aria-pressed='true']")
+  end
+
+  it "formats the selection once from a mouse click" do
+    open_notes_editor
+    type_and_select("Projector")
+
+    find(".trix-button[data-trix-attribute='bold']").click
+
+    expect(page).to have_css("trix-editor strong", text: "Projector")
+    expect(page).to have_css(".trix-button[data-trix-attribute='bold'][aria-pressed='true']")
+  end
+
   it "reports formatting state through aria-pressed" do
     open_notes_editor
 

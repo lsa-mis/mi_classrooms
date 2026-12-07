@@ -4,9 +4,12 @@
 //
 // Trix needs help on two counts. Its toolbar template gives every button
 // tabindex="-1", so Tab never reaches them. And it acts on mousedown, while
-// cancelling click, so a keyboard press on a focused button does nothing.
-// Enter and Space are therefore replayed as the mousedown Trix listens for.
-// After a formatting button acts, Trix returns focus to the editor with the
+// cancelling click, so anything that activates a button without a mouse
+// does nothing: Enter and Space, which the browser turns into a click, and
+// screen readers, which can send a click with no key or mouse press before
+// it. Such clicks have no pointer behind them (detail is 0), so each one is
+// replayed as the mousedown Trix listens for. A mouse click is left alone,
+// since its real mousedown has already acted. After a formatting button acts, Trix returns focus to the editor with the
 // selection intact, so the keyboard path matches the mouse one.
 
 const BUTTONS = ".trix-button-row .trix-button"
@@ -48,16 +51,17 @@ function targetFor(key, buttons, index) {
   }
 }
 
+function handleClick(toolbar, event) {
+  const button = event.target.closest(BUTTONS)
+  if (!button || event.detail !== 0) return
+
+  makeTabStop(toolbar, button)
+  button.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }))
+}
+
 function handleKeydown(toolbar, event) {
   const button = event.target.closest(BUTTONS)
   if (!button) return
-
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault()
-    makeTabStop(toolbar, button)
-    button.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }))
-    return
-  }
 
   const buttons = usableButtons(toolbar)
   const target = targetFor(event.key, buttons, buttons.indexOf(button))
@@ -80,6 +84,7 @@ function prepare(editor) {
   toolbar.querySelector("[data-trix-attribute='href']")?.setAttribute("aria-haspopup", "dialog")
 
   row.addEventListener("keydown", (event) => handleKeydown(toolbar, event))
+  row.addEventListener("click", (event) => handleClick(toolbar, event))
   new MutationObserver(() => sync(toolbar))
     .observe(row, { subtree: true, attributes: true, attributeFilter: ["class", "disabled"] })
   sync(toolbar)
