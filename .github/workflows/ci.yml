@@ -55,6 +55,11 @@ jobs:
           psql --version
           vips --version
 
+      - name: Build Tailwind CSS
+        # Browser specs render real pages; audit the CSS the source produces,
+        # not whichever build was last committed.
+        run: bundle exec rails tailwindcss:build
+
       - name: Prepare databases
         run: bundle exec rails db:drop db:create db:schema:load
 
