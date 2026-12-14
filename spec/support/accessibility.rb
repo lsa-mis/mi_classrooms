@@ -26,8 +26,7 @@ module AccessibilityHelpers
     "LRA-1448" => %w[target-size],             # footer links under 24x24px
     "LRA-1449" => %w[aria-required-parent],    # Sign Out role="menuitem"
     "LRA-1451" => %w[link-in-text-block],      # glossary link, color only
-    "LRA-1452" => %w[color-contrast],          # gray-600 description text
-    "LRA-1453" => %w[aria-input-field-name]    # unnamed notes trix-editor
+    "LRA-1452" => %w[color-contrast]           # gray-600 description text
   }.freeze
 
   def expect_page_to_be_accessible
