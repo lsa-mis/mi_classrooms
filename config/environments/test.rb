@@ -16,6 +16,10 @@ Rails.application.configure do
   # preloads Rails for running tests, you may have to set it to true.
   config.eager_load = false
 
+  # Disable Sass compressor: Tailwind v4 outputs syntax SassC can't parse, and
+  # system specs render real pages. Matches production and staging.
+  config.assets.css_compressor = nil
+
   # Configure public file server for tests with Cache-Control for performance.
   config.public_file_server.enabled = true
   config.public_file_server.headers = {
