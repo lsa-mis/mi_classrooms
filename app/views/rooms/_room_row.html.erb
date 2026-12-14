@@ -39,7 +39,9 @@
               </div>
               <div>
                 <% if current_user && policy(Room).edit? %>
-                  <%= link_to edit_room_path(room), data: { "turbo-frame": "_top" } do %>
+                  <%# The padding takes the 16px icon to a 24px target; the negative
+                      margin keeps the icon where it was. %>
+                  <%= link_to edit_room_path(room), data: { "turbo-frame": "_top" }, class: "inline-flex p-1 -m-1" do %>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                       <title>Edit room</title>
@@ -49,7 +51,7 @@
               </div>
             </div>
           </div>
-          <div class="px-2 justify-self-end" >
+          <div class="px-2 pb-2 justify-self-end flex flex-col items-start gap-1">
             <div class="text-sm text-gray-700 pt-2">
               <div class="h-highlight-item">
                 <%= svg("users") %>
@@ -66,11 +68,9 @@
             </div>
             <div class="text-sm font-medium hover:underline">
               <% if room.facility_code_heprod.present? %>
-                <%= link_to "https://csprod.dsc.umich.edu/services/facilitycalendar?facilityid=#{room.facility_code_heprod }", target: "_blank" do %>
-                  <div class="h-highlight-item">
-                    <%= svg("calendar_days")  %>
-                    <span>Room Schedule</span>
-                  </div>
+                <%= link_to "https://csprod.dsc.umich.edu/services/facilitycalendar?facilityid=#{room.facility_code_heprod }", target: "_blank", class: "h-highlight-item min-h-6" do %>
+                  <%= svg("calendar_days")  %>
+                  <span>Room Schedule</span>
                 <% end %>
               <% else %>
                 <span>Room Schedule not available</span>
@@ -79,7 +79,7 @@
             <div class="text-sm font-medium highlight hover:underline">
               <% unless room.room_support_phone == "Not Available" && room.room_support_email == "Not Available" %>
                 <div data-controller="modal">
-                  <button type="button" data-action="click->modal#open" class="h-highlight-item cursor-pointer border-0 bg-transparent p-0">
+                  <button type="button" data-action="click->modal#open" class="h-highlight-item min-h-6 cursor-pointer border-0 bg-transparent p-0">
                     <%= svg("message_question") %>
                     <span>Support</span>
                   </button>
@@ -88,11 +88,9 @@
               <% end %>
             </div>
             <div class="text-sm font-medium highlight hover:underline">
-              <%= link_to room, data: { "turbo-frame": "_top" } do %>
-                <div class="h-highlight-item pb-2">
-                  <%= svg("info-circle")  %>
-                  <span>Room Details</span>
-                </div>
+              <%= link_to room, data: { "turbo-frame": "_top" }, class: "h-highlight-item min-h-6" do %>
+                <%= svg("info-circle")  %>
+                <span>Room Details</span>
               <% end %>
             </div>
           </div>
