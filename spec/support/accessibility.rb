@@ -23,7 +23,6 @@ module AccessibilityHelpers
   #   LRA-1454 Trix toolbar keyboard operation
   #   LRA-1481 header reflow at 200% zoom
   KNOWN_VIOLATIONS = {
-    "LRA-1449" => %w[aria-required-parent],    # Sign Out role="menuitem"
     "LRA-1451" => %w[link-in-text-block],      # glossary link, color only
   }.freeze
 
