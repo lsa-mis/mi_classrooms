@@ -8,6 +8,7 @@ import AnalyticsChartController from "controllers/analytics_chart_controller"
 import AnalyticsRangeController from "controllers/analytics_range_controller"
 import AutosubmitController from "controllers/autosubmit_controller"
 import ConfirmationController from "controllers/confirmation_controller"
+import DisclosureController from "controllers/disclosure_controller"
 import FeedbackController from "controllers/feedback_controller"
 import FlashController from "controllers/flash_controller"
 import InfopanelController from "controllers/infopanel_controller"
@@ -28,6 +29,7 @@ application.register("analytics-chart", AnalyticsChartController)
 application.register("analytics-range", AnalyticsRangeController)
 application.register("autosubmit", AutosubmitController)
 application.register("confirmation", ConfirmationController)
+application.register("disclosure", DisclosureController)
 application.register("feedback", FeedbackController)
 application.register("flash", FlashController)
 application.register("infopanel", InfopanelController)
