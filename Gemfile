@@ -74,6 +74,8 @@ group :development do
 end
 
 group :test do
+  gem 'axe-core-capybara'
+  gem 'axe-core-rspec'
   gem 'capybara'
   gem 'database_cleaner-active_record'
   gem 'faker', '~> 2.19'
